@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las Reliquias del Té | Taberna & Café Mágico</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="img/logoreliquias.png" type="image/png">
+    
+    <!-- Google Fonts: Playfair Display (Elegante/Mágica) e Inter (Lectura) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para íconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuración personalizada de Tailwind (Colores Mágicos) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        magic: {
+                            accent: '#d4af37', // Dorado Mágico
+                            dark: '#1e0b14',   // Borgoña/Vino muy oscuro (Gryffindor vibes)
+                            light: '#f4ecd8',  // Pergamino antiguo
+                            gray: '#78716c'    // Stone 500
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f4ecd8; /* magic-light */
+            color: #1e0b14; /* magic-dark */
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Efecto parallax oscuro y misterioso para el Hero */
+        .bg-hero {
+            background-image: linear-gradient(to bottom, rgba(30, 11, 20, 0.85), rgba(30, 11, 20, 0.6)), url('img/herohogwarts.png');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        /* Ocultar scrollbar pero permitir scroll en carrusel */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;  
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 transition-all duration-300 bg-transparent text-white py-2" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer hover:scale-105 transition-transform">
+                    <img src="img/logoreliquias.png" alt="Logo Las Reliquias del Té" class="h-10 w-10 object-contain">
+                    <a href="#" class="font-serif text-xl md:text-2xl font-bold tracking-wider">
+                        LAS RELIQUIAS DEL TÉ
+                    </a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8 font-medium">
+                    <a href="#especialidades" class="hover:text-magic-accent transition-colors">Pociones y Menú</a>
+                    <a href="#experiencia" class="hover:text-magic-accent transition-colors">El Gran Comedor</a>
+                    <a href="#contacto" class="hover:text-magic-accent transition-colors">Contacto</a>
+                    <button onclick="openModal()" class="bg-magic-accent text-magic-dark px-6 py-2 rounded-md font-bold tracking-wide hover:bg-yellow-500 transition-all shadow-[0_0_15px_rgba(212,175,55,0.4)]">
+                        Reservar Mesa
+                    </button>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="hover:text-magic-accent focus:outline-none transition-colors">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-magic-dark text-magic-light border-t border-yellow-900/30 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="#especialidades" class="block px-3 py-3 text-base font-medium hover:bg-yellow-900/20 hover:text-magic-accent rounded-md">Pociones y Menú</a>
+                <a href="#experiencia" class="block px-3 py-3 text-base font-medium hover:bg-yellow-900/20 hover:text-magic-accent rounded-md">El Gran Comedor</a>
+                <a href="#contacto" class="block px-3 py-3 text-base font-medium hover:bg-yellow-900/20 hover:text-magic-accent rounded-md">Contacto</a>
+                <button onclick="openModal()" class="w-full text-center px-3 py-3 text-base font-bold text-magic-dark bg-magic-accent rounded-md mt-4">
+                    Reservar Mesa
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-hero h-screen flex items-center justify-center">
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10 mt-10">
+            <span class="text-magic-accent font-serif italic text-xl md:text-2xl mb-4 block">La magia está servida</span>
+            <h1 class="font-serif text-5xl md:text-7xl text-white font-bold leading-tight mb-6 drop-shadow-2xl">
+                Un Refugio Secreto para Magos y Muggles
+            </h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-300 mb-10 font-light max-w-2xl mx-auto">
+                Pociones humeantes, pastelería temática y un ambiente diseñado para que te sientas dentro de tu historia favorita.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button onclick="openModal()" class="bg-magic-accent text-magic-dark px-8 py-4 rounded-md font-bold tracking-wider hover:bg-yellow-500 transition-all shadow-[0_0_20px_rgba(212,175,55,0.4)] text-lg">
+                    Asegurar mi lugar
+                </button>
+                <a href="https://www.lasreliquiasdelte.com/" target="_blank" class="bg-transparent border-2 border-magic-accent text-magic-accent px-8 py-4 rounded-md font-bold tracking-wider hover:bg-magic-accent hover:text-magic-dark transition-all text-lg">
+                    Leer el menú
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Banner -->
+    <section class="bg-magic-dark py-12 border-y-4 border-magic-accent">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center divide-y md:divide-y-0 md:divide-x divide-yellow-900/50">
+                <div class="p-4 flex flex-col items-center justify-center">
+                    <i class="fas fa-hat-wizard text-3xl text-magic-accent mb-4"></i>
+                    <h3 class="font-serif text-xl text-magic-light mb-2">Pastelería Temática</h3>
+                    <p class="text-gray-400 text-sm font-light">Dulces inspirados en tus personajes y casas favoritas, horneados a diario.</p>
+                </div>
+                <div class="p-4 pt-8 md:pt-4 flex flex-col items-center justify-center">
+                    <i class="fas fa-flask text-3xl text-magic-accent mb-4"></i>
+                    <h3 class="font-serif text-xl text-magic-light mb-2">Pociones de Autor</h3>
+                    <p class="text-gray-400 text-sm font-light">Café de especialidad y mocktails que cambian de color, humean y brillan.</p>
+                </div>
+                <div class="p-4 pt-8 md:pt-4 flex flex-col items-center justify-center">
+                    <i class="fas fa-book-journal-whills text-3xl text-magic-accent mb-4"></i>
+                    <h3 class="font-serif text-xl text-magic-light mb-2">Ambiente Inmersivo</h3>
+                    <p class="text-gray-400 text-sm font-light">Rincones perfectos para leer, sacar fotos y vivir una experiencia única.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menú Destacado -->
+    <section id="especialidades" class="py-20 bg-magic-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-magic-accent font-serif italic text-lg">Directo de nuestro caldero</span>
+                <h2 class="font-serif text-4xl md:text-5xl text-magic-dark mt-2 mb-6">Pociones y Hechizos</h2>
+                <div class="w-16 h-0.5 bg-magic-accent mx-auto"></div>
+            </div>
+
+            <!-- Contenedor del Carrusel de Menú -->
+            <div class="relative w-full group px-2 md:px-12">
+                <div class="md:hidden text-center text-magic-gray text-xs mb-4 flex items-center justify-center gap-2">
+                    <i class="fas fa-arrows-alt-h"></i> Deslizá para ver los platos
+                </div>
+
+                <button id="btn-prev-menu" class="hidden md:flex absolute left-0 top-1/2 z-10 bg-white text-magic-dark shadow-[0_4px_15px_rgba(0,0,0,0.1)] w-12 h-12 rounded-full items-center justify-center transition-all hover:bg-magic-dark hover:text-magic-accent transform -translate-y-1/2 opacity-0 group-hover:opacity-100 border border-yellow-900/20">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 no-scrollbar scroll-smooth" id="carousel-menu">
+                    <!-- Plato 1 -->
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[320px] bg-white rounded-lg overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-yellow-900/10">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="img/butterbeer.png" alt="Cerveza de Mantequilla" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-magic-dark">Cerveza de Mantequilla</h3>
+                            </div>
+                            <p class="text-magic-gray text-sm line-clamp-2">La bebida más famosa. Espuma de crema dulce, toques de caramelo y vainilla, servida caliente o fría.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plato 2 -->
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[320px] bg-white rounded-lg overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-yellow-900/10">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?q=80&w=800&auto=format&fit=crop" alt="Café Mágico" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-magic-dark">Poción Multijugos</h3>
+                            </div>
+                            <p class="text-magic-gray text-sm line-clamp-2">Delicioso Latte orgánico. No te transformará en otra persona, pero te dará energía para todo el día.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plato 3 -->
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[320px] bg-white rounded-lg overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-yellow-900/10">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=800&auto=format&fit=crop" alt="Sombrero Seleccionador" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-magic-dark">Sombrero Seleccionador</h3>
+                            </div>
+                            <p class="text-magic-gray text-sm line-clamp-2">Torta de chocolate belga que al morderla revela el color de tu casa mágica. Una sorpresa deliciosa.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plato 4 -->
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[320px] bg-white rounded-lg overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-yellow-900/10">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop" alt="Hamburguesa" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-magic-dark">La Hamburguesa del Troll</h3>
+                            </div>
+                            <p class="text-magic-gray text-sm line-clamp-2">Triple medallón de carne, queso cheddar fundido, bacon crujiente y pan negro de carbón activado.</p>
+                        </div>
+                    </div>
+
+                    <!-- Plato 5 -->
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[320px] bg-white rounded-lg overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.05)] border border-yellow-900/10">
+                        <div class="h-56 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?q=80&w=800&auto=format&fit=crop" alt="Cheesecake" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                        </div>
+                        <div class="p-6">
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-serif text-xl font-bold text-magic-dark">Tarta del Bosque Prohibido</h3>
+                            </div>
+                            <p class="text-magic-gray text-sm line-clamp-2">Cheesecake de frutos rojos patagónicos con base de galletas de canela y un toque de magia.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="btn-next-menu" class="hidden md:flex absolute right-0 top-1/2 z-10 bg-white text-magic-dark shadow-[0_4px_15px_rgba(0,0,0,0.1)] w-12 h-12 rounded-full items-center justify-center transition-all hover:bg-magic-dark hover:text-magic-accent transform -translate-y-1/2 opacity-0 group-hover:opacity-100 border border-yellow-900/20">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="https://www.lasreliquiasdelte.com/" target="_blank" class="inline-block border-2 border-magic-dark text-magic-dark px-8 py-3 rounded-md font-bold hover:bg-magic-dark hover:text-magic-light transition-colors">
+                    Ver el menú completo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería / Ambiente -->
+    <section id="experiencia" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center mb-12 gap-4">
+                <div class="text-center">
+                    <span class="text-magic-accent font-serif italic text-lg">Adéntrate en el castillo</span>
+                    <h2 class="font-serif text-4xl md:text-5xl text-magic-dark mt-2">El Gran Comedor</h2>
+                </div>
+                <p class="text-magic-gray max-w-lg text-sm md:text-base text-center">
+                    Cuidamos cada detalle arquitectónico y musical. Vas a encontrar varitas, libros antiguos, cuadros parlantes y rincones dignos de una clase de pociones.
+                </p>
+            </div>
+
+            <div class="relative w-full group">
+                <div class="md:hidden text-center text-magic-gray text-xs mb-4 flex items-center justify-center gap-2">
+                    <i class="fas fa-arrows-alt-h"></i> Deslizá para recorrer
+                </div>
+
+                <button id="btn-prev" class="hidden md:flex absolute -left-5 top-1/2 z-10 bg-white text-magic-dark shadow-[0_4px_15px_rgba(0,0,0,0.1)] w-12 h-12 rounded-full items-center justify-center transition-all hover:bg-magic-dark hover:text-magic-accent transform -translate-y-1/2 opacity-0 group-hover:opacity-100 border border-yellow-900/20">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <div class="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-4 no-scrollbar scroll-smooth" id="carousel">
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[500px] rounded-lg overflow-hidden">
+                        <img src="img/interiorreliquias.png" alt="Interior oscuro del Café" class="w-full h-72 md:h-96 object-cover border-2 border-magic-dark/10">
+                    </div>
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[500px] rounded-lg overflow-hidden">
+                        <img src="img/interiorfakereliquias.png" alt="Libros y Varita" class="w-full h-72 md:h-96 object-cover border-2 border-magic-dark/10">
+                    </div>
+                    <div class="snap-center shrink-0 w-[85vw] md:w-[500px] rounded-lg overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1618944847828-82e943c3bdb7?q=80&w=1200&auto=format&fit=crop" alt="Pociones" class="w-full h-72 md:h-96 object-cover border-2 border-magic-dark/10">
+                    </div>
+                </div>
+
+                <button id="btn-next" class="hidden md:flex absolute -right-5 top-1/2 z-10 bg-white text-magic-dark shadow-[0_4px_15px_rgba(0,0,0,0.1)] w-12 h-12 rounded-full items-center justify-center transition-all hover:bg-magic-dark hover:text-magic-accent transform -translate-y-1/2 opacity-0 group-hover:opacity-100 border border-yellow-900/20">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Ubicación -->
+    <footer id="contacto" class="bg-magic-dark text-magic-light pt-16 pb-8 border-t border-yellow-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12 text-center md:text-left">
+                <div class="flex flex-col items-center md:items-start">
+                    <div class="flex items-center gap-2 mb-6">
+                        <i class="fas fa-bolt text-magic-accent text-xl"></i>
+                        <span class="font-serif text-2xl font-bold tracking-wide">LAS RELIQUIAS DEL TÉ</span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-6 max-w-sm">Creando momentos inolvidables a través de la comida temática, el café de especialidad y la buena magia.</p>
+                    <div class="flex space-x-4 justify-center md:justify-start w-full">
+                        <a href="#" class="w-10 h-10 rounded-full bg-yellow-900/20 flex items-center justify-center text-gray-400 hover:text-magic-dark hover:bg-magic-accent transition-all" title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Callejon+Diagon+567,+Ciudad" target="_blank" class="w-10 h-10 rounded-full bg-yellow-900/20 flex items-center justify-center text-gray-400 hover:text-white hover:bg-[#4285F4] transition-all" title="Cómo llegar con flu"><i class="fas fa-map-marker-alt"></i></a>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 class="font-serif text-xl mb-6 text-center md:text-left w-full">Encontranos</h4>
+                    <ul class="space-y-4 text-gray-400 text-sm">
+                        <li class="flex items-start justify-center md:justify-start"><i class="fas fa-map-marker-alt mt-1 mr-3 text-magic-accent"></i> <span class="text-left">Callejón Secreto 567,<br>Barrio Mágico, Ciudad</span></li>
+                        <li class="flex items-center justify-center md:justify-start"><i class="fas fa-phone mr-3 text-magic-accent"></i> +54 9 11 1234-5678</li>
+                        <li class="flex items-center justify-center md:justify-start"><i class="fas fa-envelope mr-3 text-magic-accent"></i> lechuzas@reliquiasdelte.com</li>
+                    </ul>
+                </div>
+
+                <div class="flex flex-col items-center md:items-start">
+                    <h4 class="font-serif text-xl mb-6 text-center md:text-left w-full">Horarios del Comedor</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm w-full max-w-[260px]">
+                        <li class="flex justify-between border-b border-yellow-900/30 pb-2">
+                            <span>Lunes a Miércoles</span> <span class="text-white">08:00 - 20:00</span>
+                        </li>
+                        <li class="flex justify-between border-b border-yellow-900/30 pb-2 pt-1">
+                            <span>Jueves a Sábados</span> <span class="text-white">08:00 - 00:00</span>
+                        </li>
+                        <li class="flex justify-between pt-1">
+                            <span>Domingos</span> <span class="text-white">10:00 - 16:00</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center border-t border-yellow-900/30 pt-8 text-gray-500 text-xs flex flex-col md:flex-row justify-between items-center">
+                <p>&copy; 2026 Las Reliquias del Té. Todos los derechos reservados.</p>
+                <p class="mt-2 md:mt-0">Diseño mágico por <a href="#" class="text-magic-accent hover:underline">Guido Scotti</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Reserva -->
+    <div id="reserva-modal" class="fixed inset-0 bg-magic-dark/90 z-[100] hidden flex items-center justify-center opacity-0 transition-opacity duration-300 backdrop-blur-sm">
+        <div class="bg-magic-light rounded-lg w-full max-w-md mx-4 overflow-hidden transform scale-95 transition-transform duration-300 shadow-2xl border border-magic-accent" id="modal-content">
+            <div class="p-6 border-b border-yellow-900/10 flex justify-between items-center">
+                <h3 class="font-serif text-2xl text-magic-dark font-bold">Reservar Mesa</h3>
+                <button onclick="closeModal()" class="text-gray-500 hover:text-magic-dark transition-colors">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <div class="p-6">
+                <p class="text-magic-gray text-sm mb-6">Asegurá tu lugar en el Gran Comedor. Te enviaremos una lechuza (WhatsApp) para confirmar la disponibilidad.</p>
+                
+                <form onsubmit="enviarReserva(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-magic-gray uppercase mb-1">Nombre del Mago/Bruja</label>
+                        <input type="text" id="res-nombre" required class="w-full bg-white border border-yellow-900/20 rounded-md px-4 py-2.5 text-magic-dark focus:outline-none focus:border-magic-accent focus:ring-1 focus:ring-magic-accent transition-colors" placeholder="Ej. Harry Potter">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-magic-gray uppercase mb-1">Fecha</label>
+                            <input type="date" id="res-fecha" required class="w-full bg-white border border-yellow-900/20 rounded-md px-4 py-2.5 text-magic-dark focus:outline-none focus:border-magic-accent focus:ring-1 focus:ring-magic-accent transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-magic-gray uppercase mb-1">Hora</label>
+                            <input type="time" id="res-hora" required class="w-full bg-white border border-yellow-900/20 rounded-md px-4 py-2.5 text-magic-dark focus:outline-none focus:border-magic-accent focus:ring-1 focus:ring-magic-accent transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-magic-gray uppercase mb-1">Cantidad de Personas</label>
+                        <select id="res-personas" class="w-full bg-white border border-yellow-900/20 rounded-md px-4 py-2.5 text-magic-dark focus:outline-none focus:border-magic-accent focus:ring-1 focus:ring-magic-accent transition-colors">
+                            <option value="1 a 2">1 a 2 magos</option>
+                            <option value="3 a 4">3 a 4 magos</option>
+                            <option value="5 a 6">5 a 6 magos</option>
+                            <option value="Más de 6">Más de 6 (Mesa grande)</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-full bg-magic-dark text-magic-accent font-bold tracking-wide py-3.5 rounded-md mt-6 hover:bg-black transition-colors shadow-md">
+                        Solicitar Reserva
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js" defer></script>
+
+    </body>
+</html>
